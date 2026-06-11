@@ -1,0 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #09090f;
+  --surface: #0f1019;
+  --border: #1e1e2e;
+  --rose: #f43f5e;
+  --text: #f8f8fc;
+  --muted: #6b7280;
+  --card: rgba(15,16,25,0.85);
+}
+
+[data-theme="light"] {
+  --bg: #f4f4f8;
+  --surface: #ffffff;
+  --border: #e2e2ee;
+  --text: #0f0f1a;
+  --muted: #6b7280;
+  --card: rgba(255,255,255,0.9);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; transition: background 0.3s, color 0.3s; }
+
+.glass { background: var(--card); backdrop-filter: blur(12px); border: 1px solid var(--border); }
+.gradient-text { background: linear-gradient(135deg,#f43f5e,#fb7185); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.btn-primary { background: linear-gradient(135deg,#f43f5e,#fb7185); color: white; padding: 0.75rem 1.5rem; border-radius: 0.75rem; font-weight: 600; font-size: 0.875rem; cursor: pointer; border: none; transition: all 0.2s; }
+.btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+.btn-outline { background: transparent; color: var(--text); padding: 0.75rem 1.5rem; border-radius: 0.75rem; font-weight: 500; font-size: 0.875rem; cursor: pointer; border: 1px solid var(--border); transition: all 0.2s; }
+.btn-outline:hover { border-color: #f43f5e; color: #fb7185; }
+.tag { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; padding: 0.2rem 0.6rem; border-radius: 9999px; background: #1e1e2e; color: #fb7185; border: 1px solid #f43f5e30; }
+[data-theme="light"] .tag { background: #f0e8ff; color: #c0392b; border-color: #f43f5e30; }
+
+.dragging-card { opacity: 0.4; }
+.drag-over-col { border-color: #f43f5e60 !important; background: rgba(244,63,94,0.04) !important; }
+
+input, textarea { font-family: 'Inter', sans-serif; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
